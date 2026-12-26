@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starlight Catgirl 桌宠</title>
+  <link rel="stylesheet" href="pet.css?v=2" />
+</head>
+<body>
+  <div class="pet-root" id="petRoot">
+    <!-- Transparent WebGL2 Live2D Canvas + Sparkle FX -->
+    <canvas id="glCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Cute Floating Speech Bubble -->
+    <div class="speech-bubble" id="speechBubble" aria-live="polite">
+      <span id="speechText"></span>
+    </div>
+
+    <!-- Subtle Hover-Only Quick Action Pill Bar (disappears cleanly when mouse leaves) -->
+    <div class="mini-bar" id="miniBar">
+      <button class="mini-icon" id="mbPat" title="摸摸头">🐾</button>
+      <button class="mini-icon" id="mbWink" title="俏皮眨眼">😉</button>
+      <button class="mini-icon" id="mbHappy" title="开心眯眼">😊</button>
+      <button class="mini-icon" id="mbChat" title="聊一句">💬</button>
+      <button class="mini-icon active" id="mbPin" title="切换置顶">📌</button>
+      <button class="mini-icon" id="mbMenu" title="更多菜单">⚙️</button>
+    </div>
+  </div>
+
+  <!-- Native Qt WebChannel Bridge -->
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="live2d-engine.js?v=5"></script>
+  <script src="pet.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+{
+  "width": 756,
+  "height": 1344,
+  "eye_centers": {
+    "left": {
+      "cx": 350.5,
+      "cy": 244.6,
+      "w": 22.0,
+      "h": 20.0,
+      "bbox": [
+        340,
+        235,
+        362,
+        255
+      ]
+    },
+    "right": {
+      "cx": 412.9,
+      "cy": 218.3,
+      "w": 29.0,
+      "h": 21.0,
+      "bbox": [
+        398,
+        208,
+        427,
+        229
+      ]
+    }
+  },
+  "layers": {
+    "back_hair": {
+      "file": "assets/layers_v2/back_hair.png",
+      "thumb": "assets/thumbs_v2/back_hair.png",
+      "bbox": [
+        5,
+        102,
+        752,
+        815
+      ],
+      "center": [
+        402.8,
+        505.3
+      ]
+    },
+    "tail": {
+      "file": "assets/layers_v2/tail.png",
+      "thumb": "assets/thumbs_v2/tail.png",
+      "bbox": [
+        136,
+        641,
+        460,
+        1095
+      ],
+      "center": [
+        294.8,
+        881.9
+      ]
+    },
+    "ear_left": {
+      "file": "assets/layers_v2/ear_left.png",
+      "thumb": "assets/thumbs_v2/ear_left.png",
+      "bbox": [
+        251,
+        112,
+        336,
+        206
+      ],
+      "center": [
+        296.0,
+        154.8
+      ]
+    },
+    "ear_right": {
+      "file": "assets/layers_v2/ear_right.png",
+      "thumb": "assets/thumbs_v2/ear_right.png",
+      "bbox": [
+        389,
+        53,
+        470,
+        161
+      ],
+      "center": [
+        433.4,
+        114.3
+      ]
+    },
+    "arm_left_char": {
+      "file": "assets/layers_v2/arm_left_char.png",
+      "thumb": "assets/thumbs_v2/arm_left_char.png",
+      "bbox": [
+        436,
+        306,
+        719,
+        647
+      ],
+      "center": [
+        557.3,
+        483.6
+      ]
+    },
+    "torso_legs": {
+      "file": "assets/layers_v2/torso_legs.png",
+      "thumb": "assets/thumbs_v2/torso_legs.png",
+      "bbox": [
+        59,
+        265,
+        695,
+        1297
+      ],
+      "center": [
+        372.8,
+        766.2
+      ]
+    },
+    "face_base_clean": {
+      "file": "assets/layers_v2/face_base_clean.png",
+      "thumb": "assets/thumbs_v2/face_base_clean.png",
+      "bbox": [
+        307,
+        116,
+        456,
+        311
+      ],
+      "center": [
+        384.4,
+        205.8
+      ]
+    },
+    "iris_left": {
+      "file": "assets/layers_v2/iris_left.png",
+      "thumb": "assets/thumbs_v2/iris_left.png",
+      "bbox": [
+        341,
+        228,
+        364,
+        256
+      ],
+      "center": [
+        352.8,
+        240.9
+      ]
+    },
+    "iris_right": {
+      "file": "assets/layers_v2/iris_right.png",
+      "thumb": "assets/thumbs_v2/iris_right.png",
+      "bbox": [
+        397,
+        201,
+        428,
+        230
+      ],
+      "center": [
+        412.9,
+        215.0
+      ]
+    },
+    "blush_extra": {
+      "file": "assets/layers_v2/blush_extra.png",
+      "thumb": "assets/thumbs_v2/blush_extra.png",
+      "bbox": [
+        331,
+        221,
+        447,
+        286
+      ],
+      "center": [
+        391.6,
+        250.7
+      ]
+    },
+    "eyelid_left": {
+      "file": "assets/layers_v2/eyelid_left.png",
+      "thumb": "assets/thumbs_v2/eyelid_left.png",
+      "bbox": [
+        324,
+        217,
+        373,
+        266
+      ],
+      "center": [
+        349.1,
+        241.4
+      ]
+    },
+    "eyelid_right": {
+      "file": "assets/layers_v2/eyelid_right.png",
+      "thumb": "assets/thumbs_v2/eyelid_right.png",
+      "bbox": [
+        383,
+        190,
+        437,
+        241
+      ],
+      "center": [
+        409.8,
+        216.8
+      ]
+    },
+    "mouth_open_a": {
+      "file": "assets/layers_v2/mouth_open_a.png",
+      "thumb": "assets/thumbs_v2/mouth_open_a.png",
+      "bbox": [
+        333,
+        228,
+        425,
+        303
+      ],
+      "center": [
+        377.9,
+        264.8
+      ]
+    },
+    "mouth_open_o": {
+      "file": "assets/layers_v2/mouth_open_o.png",
+      "thumb": "assets/thumbs_v2/mouth_open_o.png",
+      "bbox": [
+        333,
+        228,
+        426,
+        303
+      ],
+      "center": [
+        383.3,
+        261.1
+      ]
+    },
+    "front_hair": {
+      "file": "assets/layers_v2/front_hair.png",
+      "thumb": "assets/thumbs_v2/front_hair.png",
+      "bbox": [
+        255,
+        62,
+        514,
+        323
+      ],
+      "center": [
+        385.2,
+        187.1
+      ]
+    },
+    "arm_right_char": {
+      "file": "assets/layers_v2/arm_right_char.png",
+      "thumb": "assets/thumbs_v2/arm_right_char.png",
+      "bbox": [
+        177,
+        272,
+        359,
+        521
+      ],
+      "center": [
+        250.1,
+        402.3
+      ]
+    },
+    "star_left": {
+      "file": "assets/layers_v2/star_left.png",
+      "thumb": "assets/thumbs_v2/star_left.png",
+      "bbox": [
+        126,
+        266,
+        195,
+        352
+      ],
+      "center": [
+        160.8,
+        309.5
+      ]
+    },
+    "star_right": {
+      "file": "assets/layers_v2/star_right.png",
+      "thumb": "assets/thumbs_v2/star_right.png",
+      "bbox": [
+        559,
+        171,
+        643,
+        273
+      ],
+      "center": [
+        601.3,
+        222.1
+      ]
+    }
+  },
+  "eye_rig": {
+    "left": {
+      "cx": 350.5,
+      "cy": 244.6,
+      "w": 22.0,
+      "h": 20.0,
+      "closeY": 249.8,
+      "sclera_bbox": [
+        339,
+        234,
+        363,
+        256
+      ],
+      "lash_bbox": [
+        328,
+        226,
+        362,
+        263
+      ]
+    },
+    "right": {
+      "cx": 412.9,
+      "cy": 218.3,
+      "w": 29.0,
+      "h": 21.0,
+      "closeY": 223.6,
+      "sclera_bbox": [
+        397,
+        207,
+        428,
+        230
+      ],
+      "lash_bbox": [
+        392,
+        198,
+        437,
+        228
+      ]
+    }
+  },
+  "mouth_center": [
+    390.6,
+    268.4
+  ]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starlight Catgirl — 精细级 Live2D 多层展示器 v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Interactive Stage -->
+    <main class="stage-area" id="stageArea" data-bg="cosmic">
+      <canvas id="bgCanvas"></canvas>
+      <canvas id="glCanvas"></canvas>
+      <canvas id="fxCanvas"></canvas>
+
+      <!-- Top Floating Header -->
+      <header class="stage-topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>Starlight Catgirl <span class="badge">Live2D Pro · 23 Layers</span></h1>
+            <p class="subtitle">Nano Banana 精细拆层 · Cubism 四层眼部解剖 · 3D 球面转头 · 多节链式物理</p>
+          </div>
+        </div>
+        <div class="stage-pills">
+          <span class="pill" id="fpsPill">60 FPS</span>
+          <span class="pill" id="layerCountPill">23 图层</span>
+          <button class="pill-btn" id="btnResetView" title="重置视角 (双击画布)">重置视角</button>
+        </div>
+      </header>
+
+      <!-- Floating Interaction Toast -->
+      <div class="interact-toast" id="interactToast"></div>
+
+      <!-- Bottom Quick Action Dock -->
+      <div class="stage-dock">
+        <button class="dock-btn active" data-preset="idle">✨ 自然待机</button>
+        <button class="dock-btn" data-preset="wink">😉 俏皮眨眼</button>
+        <button class="dock-btn" data-preset="happy">😊 开心眯眼</button>
+        <button class="dock-btn" data-preset="talk">💬 说话口型</button>
+        <button class="dock-btn" data-preset="breeze">🍃 微风拂发</button>
+        <button class="dock-btn" id="btnPat">🐾 摸摸头</button>
+        <button class="dock-btn" id="btnMic">🎤 麦克风口型</button>
+      </div>
+
+      <div class="stage-hint">移动鼠标触发眼球与3D转头追踪 · 点击头顶(摸头) / 脸颊(戳脸) / 身体(应援) · 滚轮缩放 / 拖拽平移</div>
+    </main>
+
+    <!-- Right Inspector Sidebar -->
+    <aside class="inspector">
+      <div class="panel-tabs">
+        <button class="tab-btn active" data-tab="params">骨骼与表情</button>
+        <button class="tab-btn" data-tab="layers">图层拆解 (23)</button>
+        <button class="tab-btn" data-tab="scene">场景与镜头</button>
+      </div>
+
+      <!-- Tab 1: Rig & Expression Parameters -->
+      <section class="tab-panel active" id="tab-params">
+        <div class="card">
+          <div class="card-title"><span>智能行为引擎</span></div>
+          <label class="toggle-row">
+            <span>视线与3D转头追踪 (Eye + Head Track)</span>
+            <input type="checkbox" id="chkTrackMouse" checked />
+          </label>
+          <label class="toggle-row">
+            <span>自然眨眼 &amp; 双连眨 (Auto Blink)</span>
+            <input type="checkbox" id="chkAutoBlink" checked />
+          </label>
+          <label class="toggle-row">
+            <span>有机待机 / 微眼跳 / 摇尾 (Organic Idle)</span>
+            <input type="checkbox" id="chkAutoIdle" checked />
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>头部与眼球参数 (Head &amp; Gaze)</span>
+            <button class="mini-btn" id="btnResetParams">全部归零</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>头部水平 Angle X</span><output id="valAngleX">0.0</output></div>
+            <input type="range" id="slAngleX" min="-30" max="30" step="0.5" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>头部俯仰 Angle Y</span><output id="valAngleY">0.0</output></div>
+            <input type="range" id="slAngleY" min="-30" max="30" step="0.5" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>头部倾斜 Angle Z</span><output id="valAngleZ">0.0</output></div>
+            <input type="range" id="slAngleZ" min="-25" max="25" step="0.5" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>眼球水平 EyeBall X</span><output id="valEyeX">0.00</output></div>
+            <input type="range" id="slEyeX" min="-1" max="1" step="0.02" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>眼球垂直 EyeBall Y</span><output id="valEyeY">0.00</output></div>
+            <input type="range" id="slEyeY" min="-1" max="1" step="0.02" value="0" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>精细表情与物理 (Expression &amp; Physics)</span>
+            <button class="mini-btn" id="btnBlinkNow">眨眼测试</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>左眼开合 Eye L Open</span><output id="valEyeL">1.00</output></div>
+            <input type="range" id="slEyeL" min="0" max="1" step="0.01" value="1" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>右眼开合 Eye R Open</span><output id="valEyeR">1.00</output></div>
+            <input type="range" id="slEyeR" min="0" max="1" step="0.01" value="1" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>笑眼弯曲 Eye Smile</span><output id="valEyeSmile">0.00</output></div>
+            <input type="range" id="slEyeSmile" min="0" max="1" step="0.02" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>张嘴程度 Mouth Open</span><output id="valMouth">0.00</output></div>
+            <input type="range" id="slMouth" min="0" max="1" step="0.01" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>口型元音 Mouth Form (O ↔ A)</span><output id="valMouthForm">0.65</output></div>
+            <input type="range" id="slMouthForm" min="-1" max="1" step="0.02" value="0.65" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>害羞红晕 Cheek Blush</span><output id="valBlush">0.00</output></div>
+            <input type="range" id="slBlush" min="0" max="1" step="0.02" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>身体摆动 Body X</span><output id="valBodyX">0.0</output></div>
+            <input type="range" id="slBodyX" min="-15" max="15" step="0.5" value="0" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>环境风力 Wind</span><output id="valWind">0.38</output></div>
+            <input type="range" id="slWind" min="0" max="2" step="0.05" value="0.38" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 18-Layer Inspector & Exploded View -->
+      <section class="tab-panel" id="tab-layers">
+        <div class="card">
+          <div class="card-title"><span>多层拆解检视 (Exploded View)</span></div>
+          <div class="slider-group">
+            <div class="slider-head"><span>图层展开间距</span><output id="valExplode">0%</output></div>
+            <input type="range" id="slExplode" min="0" max="1" step="0.01" value="0" />
+          </div>
+          <label class="toggle-row">
+            <span>显示实时变形网格 (Mesh Wireframe)</span>
+            <input type="checkbox" id="chkWireframe" />
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>23 个精细图层 (前 → 后)</span>
+            <button class="mini-btn" id="btnAllLayers">全部显示</button>
+          </div>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Scene & Camera -->
+      <section class="tab-panel" id="tab-scene">
+        <div class="card">
+          <div class="card-title"><span>✨ 缩小清晰度增强 (9-Tap SSAA + CAS)</span></div>
+          <div class="bg-grid" id="sharpModeGrid">
+            <button class="bg-chip" data-sharp="0">关闭 (1x)</button>
+            <button class="bg-chip active" data-sharp="1">柔和清晰</button>
+            <button class="bg-chip" data-sharp="2">标准超清</button>
+            <button class="bg-chip" data-sharp="3">极致锐利</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>画布背景</span></div>
+          <div class="bg-grid">
+            <button class="bg-chip active" data-bg="cosmic">🌌 星夜流光</button>
+            <button class="bg-chip" data-bg="light">⬜ 纯白画布</button>
+            <button class="bg-chip" data-bg="checker">🏁 透明棋盘</button>
+            <button class="bg-chip" data-bg="green">🟩 OBS 绿幕</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>镜头与特写</span></div>
+          <div class="slider-group">
+            <div class="slider-head"><span>镜头倍率 Zoom</span><output id="valZoom">1.00x</output></div>
+            <input type="range" id="slZoom" min="0.55" max="2.8" step="0.01" value="1.0" />
+          </div>
+          <div class="preset-cam-row">
+            <button class="mini-btn" id="camFull">全身视图</button>
+            <button class="mini-btn" id="camBust">半身近景</button>
+            <button class="mini-btn" id="camFace">面部特写</button>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <div class="card-title"><span>v2 精细级 Live2D 升级亮点</span></div>
+          <ul>
+            <li><b>眼球蒙版追踪</b>：独立左右异色瞳孔 + 2 张 WebGL2 眼白裁剪蒙版，视线自然跟随且闭眼自动裁切。</li>
+            <li><b>真 3D 球面转头</b>：前发刘海（+Z）、脸部五官、独立猫耳（-Z）、后发四层视差深度叠加。</li>
+            <li><b>多节链式物理</b>：后发（3 节）、猫尾（3 节）、双侧星带（2 节）、双臂宽袖（2 节）末端延迟甩动。</li>
+            <li><b>独立双臂与双口型</b>：左右肩关节独立呼吸联动，A/O 连续元音变形告别硬切。</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="live2d-engine.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

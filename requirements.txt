@@ -1,0 +1,5 @@
+# Windows transparent desktop pet runtime (pure PySide6 + QtWebEngine, no numpy/Pillow required)
+PySide6>=6.6.0
+
+# Optional: build a standalone single-file Windows .exe via `pyinstaller --clean --noconfirm build_exe.spec`
+# pyinstaller>=6.0.0
