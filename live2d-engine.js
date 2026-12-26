@@ -1,5 +1,5 @@
 /**
- * Starlight Catgirl — Studio-Grade WebGL2 Multi-Layer Live2D Engine (v2.1)
+ * Gemini Catgirl — Studio-Grade WebGL2 Multi-Layer Live2D Engine (v2.1)
  * Upgrades:
  *  - True 4-layer Live2D Cubism Eye Anatomy (clean skin socket + compressible sclera +
  *    exact tilted-axis clipped heterochromia irises + descending eyelashes + happy smile lids)

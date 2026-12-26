@@ -1,5 +1,5 @@
 /**
- * Starlight Catgirl Desktop Pet Frontend Controller
+ * Gemini Catgirl Desktop Pet Frontend Controller
  * Connects our 23-layer WebGL2 Live2D engine to the PySide6 desktop host via QWebChannel.
  */
 
@@ -57,7 +57,7 @@
   function getGreeting() {
     const h = new Date().getHours();
     if (h < 6) return "夜深啦，早点休息护眼哦喵🌙";
-    if (h < 11) return "早安主人！星光猫娘报到✨";
+    if (h < 11) return "早安主人！Gemini 猫娘报到✨";
     if (h < 14) return "午安~ 记得好好吃午饭哦♪";
     if (h < 18) return "下午好！犯困的话摸摸我提神吧🐾";
     return "晚上好呀~ 今晚也陪你一起✨";

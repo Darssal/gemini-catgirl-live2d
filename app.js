@@ -1,5 +1,5 @@
 /**
- * Starlight Catgirl Live2D Studio Controller (v2)
+ * Gemini Catgirl Live2D Studio Controller (v2)
  * Handles 18-layer inspector, eye/mouth/head sliders, hitbox touch reactions,
  * ambient starlight particles, and real-time Web Audio microphone lip-sync.
  */

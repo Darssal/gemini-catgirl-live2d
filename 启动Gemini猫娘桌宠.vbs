@@ -11,5 +11,5 @@ End If
 On Error Resume Next
 WshShell.Run """" & PythonW & """ """ & BaseDir & "\desktop_pet.py""", 0, False
 If Err.Number <> 0 Then
-  MsgBox "Failed to launch desktop_pet.py. Please ensure Python 3.10+ and PySide6 are installed (pip install -r requirements.txt).", 16, "Starlight Catgirl Live2D"
+  MsgBox "Failed to launch desktop_pet.py. Please ensure Python 3.10+ and PySide6 are installed (pip install -r requirements.txt).", 16, "Gemini Catgirl Live2D"
 End If

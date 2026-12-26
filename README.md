@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="assets/pet_icon.png" alt="Starlight Catgirl Icon" width="96" />
-  <h1>Starlight Catgirl Live2D · 星光猫娘</h1>
+  <img src="assets/pet_icon.png" alt="Gemini Catgirl Live2D Icon" width="96" />
+  <h1>Gemini 猫娘 Live2D 桌宠</h1>
   <p>
-    <strong>23 层自研 WebGL2 精细级 Live2D 展示器 &amp; Windows 透明像素穿透桌面宠物</strong>
+    <strong>23 层自研 WebGL2 Live2D 展示器 &amp; Windows 透明像素穿透桌宠 · 全局视线追踪 · 麦克风实时口型同步</strong>
   </p>
   <p>
     <img src="https://img.shields.io/badge/Renderer-WebGL2%209--Tap%20SSAA%20%2B%20CAS-7c5cff?style=flat-square" alt="WebGL2" />
@@ -14,7 +14,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/images/demo_preview.gif" alt="Starlight Catgirl Live2D Animation Preview" width="440" />
+  <img src="docs/images/demo_preview.gif" alt="Gemini Catgirl Live2D Animation Preview" width="440" />
 </p>
 
 ---
@@ -85,8 +85,8 @@ python desktop_pet.py
 ```
 
 也可以直接使用仓库根目录提供的便携启动脚本（自动优先查找 `.venv` 或系统 PATH 中的 Python，无任何硬编码路径）：
-- 双击 **`启动星光猫娘桌宠.vbs`**：静默无黑框直接启动桌宠
-- 双击 **`启动星光猫娘桌宠.bat`**：带命令行日志输出启动（方便调试）
+- 双击 **`启动Gemini猫娘桌宠.vbs`**：静默无黑框直接启动桌宠
+- 双击 **`启动Gemini猫娘桌宠.bat`**：带命令行日志输出启动（方便调试）
 - 双击 **`创建桌面快捷方式.bat`**：一键在 Windows 桌面生成带猫娘图标的快捷方式
 
 ---
@@ -112,7 +112,7 @@ pip install -r requirements.txt pyinstaller
 pyinstaller --clean --noconfirm build_exe.spec
 ```
 
-打包完成后，即可在 `dist/星光猫娘桌宠.exe` 找到独立运行的桌面宠物程序（运行配置自动保存在 `%LOCALAPPDATA%\StarlightCatgirlLive2D\`）。
+打包完成后，即可在 `dist/Gemini猫娘桌宠.exe` 找到独立运行的桌面宠物程序（运行配置自动保存在 `%LOCALAPPDATA%\GeminiCatgirlLive2D\`）。
 
 ---
 
@@ -135,7 +135,7 @@ pyinstaller --clean --noconfirm build_exe.spec
 ## 📁 项目结构
 
 ```text
-starlight-catgirl-live2d/
+gemini-catgirl-live2d/
 ├── index.html                 # 浏览器版 Live2D 精细参数工作台入口
 ├── style.css                  # 工作台深空星夜主题样式
 ├── app.js                     # 工作台滑杆、图层显隐、拆解视图与麦克风控制
@@ -146,8 +146,8 @@ starlight-catgirl-live2d/
 ├── desktop_pet.py             # PySide6 透明无边框宿主、Win32 像素穿透与系统托盘
 ├── build_exe.spec             # PyInstaller 单文件 .exe 打包配置
 ├── requirements.txt           # Python 依赖清单（仅 PySide6）
-├── 启动星光猫娘桌宠.vbs         # Windows 静默无黑框启动脚本
-├── 启动星光猫娘桌宠.bat         # Windows 命令行启动脚本
+├── 启动Gemini猫娘桌宠.vbs       # Windows 静默无黑框启动脚本
+├── 启动Gemini猫娘桌宠.bat       # Windows 命令行启动脚本
 ├── 创建桌面快捷方式.bat         # 一键生成桌面快捷方式
 ├── scripts/
 │   └── create_shortcut.py     # 桌面快捷方式生成脚本
@@ -170,6 +170,18 @@ starlight-catgirl-live2d/
 2. **桌宠跨进程与像素穿透架构（`desktop_pet.py`）**
    - 内嵌本地只读静态服务器向 `QtWebEngineView` 提供页面与纹理，通过 `QWebChannel` 双向通信，避免 `file://` 协议下的 WebGL 纹理跨域限制。
    - 使用 `PySide6.QtGui.QImage` 直接读取 `pet_hitmask.png` 灰度命中矩阵，并在 60Hz 定时器中动态切换 Win32 扩展窗口样式 `WS_EX_TRANSPARENT`，实现零闪烁的像素级点击穿透与底部悬浮工具栏安全通道。
+
+---
+
+## 🗺️ Roadmap（后续规划）
+
+- [x] **23 层 Cubism 级拆层与 WebGL2 渲染**：眼白蒙版裁剪、生理眨眼、多段摆锤物理链与协调 3D 头部投影
+- [x] **小尺寸清晰度增强与丝滑净边**：9-Tap SSAA + 外轮廓保护 CAS（默认柔和清晰）
+- [x] **Windows 透明桌宠核心体验**：像素级鼠标穿透、全局视线追踪、850ms 粘滞快捷栏与麦克风实时口型同步
+- [ ] **摄像头实时面部捕捉（Webcam Face Tracking）**：接入 MediaPipe / 轻量化面捕模型，实时驱动头部 3D 姿态、双目眨眼、眼神与嘴型开合
+- [ ] **更多表情差分与互动小动作**：害羞、惊讶、困倦、待机伸懒腰等拓展状态
+- [ ] **AI 对话与语音播报联动**：支持接入大模型对话与 TTS 自动口型驱动
+- [ ] **GitHub Releases 预构建单文件 `.exe`**：开箱即用，免配置 Python 环境
 
 ---
 

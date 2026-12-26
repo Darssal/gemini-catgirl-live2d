@@ -1,5 +1,5 @@
 """
-Starlight Catgirl — Live2D Windows Desktop Pet
+Gemini Catgirl — Live2D Windows Desktop Pet
 Native transparent, frameless, always-on-top desktop companion powered by
 PySide6 + QtWebEngine (WebGL2 23-layer Live2D) + Win32 per-pixel click-through.
 """
@@ -28,7 +28,7 @@ if getattr(sys, "frozen", False):
     RESOURCE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
     APP_DATA_DIR = os.path.join(
         os.environ.get("LOCALAPPDATA") or os.path.dirname(sys.executable),
-        "StarlightCatgirlLive2D",
+        "GeminiCatgirlLive2D",
     )
     os.makedirs(APP_DATA_DIR, exist_ok=True)
 else:
@@ -240,7 +240,7 @@ class DesktopPetWindow(QWidget):
             pass
 
     def _setup_window(self):
-        self.setWindowTitle("Starlight Catgirl 桌宠")
+        self.setWindowTitle("Gemini 猫娘 Live2D 桌宠")
         if os.path.exists(ICON_PNG):
             self.setWindowIcon(QIcon(ICON_PNG))
 
@@ -433,7 +433,7 @@ class DesktopPetWindow(QWidget):
         self.tray = QSystemTrayIcon(self)
         if os.path.exists(ICON_PNG):
             self.tray.setIcon(QIcon(ICON_PNG))
-        self.tray.setToolTip("Starlight Catgirl 星光猫娘桌宠\n右键打开菜单 · 双击呼出/摸头")
+        self.tray.setToolTip("Gemini 猫娘 Live2D 桌宠\n右键打开菜单 · 双击呼出/摸头")
         self.tray.activated.connect(self._on_tray_activated)
         self.tray.setContextMenu(self._build_menu())
         self.tray.show()
@@ -506,7 +506,7 @@ class DesktopPetWindow(QWidget):
         self._apply_click_through(self.click_through_lock)
         if self.click_through_lock:
             self.tray.showMessage(
-                "星光猫娘桌宠",
+                "Gemini 猫娘 Live2D 桌宠",
                 "已开启鼠标穿透锁定，点击将直接穿透。双击系统托盘图标可随时解除！",
                 QSystemTrayIcon.MessageIcon.Information,
                 2500,
@@ -674,7 +674,7 @@ class DesktopPetWindow(QWidget):
 
 def _show_error_box(msg):
     try:
-        user32.MessageBoxW(0, msg, "Starlight Catgirl 桌宠启动异常", 0x10)
+        user32.MessageBoxW(0, msg, "Gemini 猫娘桌宠启动异常", 0x10)
     except Exception:
         pass
 
@@ -702,7 +702,7 @@ def main():
 
         app = QApplication(sys.argv)
         app.setQuitOnLastWindowClosed(False)
-        app.setApplicationName("Starlight Catgirl 桌宠")
+        app.setApplicationName("Gemini 猫娘 Live2D 桌宠")
 
         win = DesktopPetWindow(port)
         win_ref["win"] = win

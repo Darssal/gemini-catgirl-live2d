@@ -83,7 +83,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="星光猫娘桌宠",
+    name="Gemini猫娘桌宠",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

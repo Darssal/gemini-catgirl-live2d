@@ -3,13 +3,13 @@ import subprocess
 import sys
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VBS_PATH = os.path.join(BASE_DIR, "启动星光猫娘桌宠.vbs")
+VBS_PATH = os.path.join(BASE_DIR, "启动Gemini猫娘桌宠.vbs")
 ICON_PATH = os.path.join(BASE_DIR, "assets", "pet_icon.ico")
 
 
 def main():
     desktop = os.path.join(os.path.expanduser("~"), "Desktop")
-    lnk_path = os.path.join(desktop, "星光猫娘桌宠.lnk")
+    lnk_path = os.path.join(desktop, "Gemini猫娘桌宠.lnk")
     ps_script = f"""
 $ws = New-Object -ComObject WScript.Shell
 $sc = $ws.CreateShortcut({lnk_path!r})
@@ -17,7 +17,7 @@ $sc.TargetPath = 'wscript.exe'
 $sc.Arguments = '"{VBS_PATH}"'
 $sc.WorkingDirectory = {BASE_DIR!r}
 $sc.IconLocation = '{ICON_PATH},0'
-$sc.Description = 'Starlight Catgirl Live2D Desktop Pet'
+$sc.Description = 'Gemini Catgirl Live2D Desktop Pet'
 $sc.Save()
 """
     res = subprocess.run(
